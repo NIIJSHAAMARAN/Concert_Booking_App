@@ -3,7 +3,6 @@ const sendResponse = require('../Utils/sendResponse');
 const { getPagination, createPaginationObject } = require('../Utils/pagination');
 
 
-// @route   GET /api/concerts
 exports.getAllConcerts = async (req, res, next) => {
   try {
     const {
@@ -53,7 +52,6 @@ exports.getAllConcerts = async (req, res, next) => {
 };
 
 
-// @route   GET /api/concerts/:id
 exports.getConcert = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -71,7 +69,7 @@ exports.getConcert = async (req, res, next) => {
 };
 
 
-// @route   POST /api/concerts
+
 exports.createConcert = async (req, res, next) => {
   try {
     const {
@@ -112,7 +110,6 @@ exports.createConcert = async (req, res, next) => {
 };
 
 
-// @route   PUT /api/concerts/:id
 exports.updateConcert = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -164,7 +161,6 @@ exports.updateConcert = async (req, res, next) => {
 };
 
 
-// @route   DELETE /api/concerts/:id
 exports.deleteConcert = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -195,7 +191,6 @@ exports.deleteConcert = async (req, res, next) => {
 
     concert.isDeleted = true;
     await concert.save();
-
     sendResponse(res, 200, 'Concert deleted successfully');
   } catch (err) {
     next(err);

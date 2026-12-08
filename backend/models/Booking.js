@@ -10,7 +10,7 @@ const bookingSchema = new mongoose.Schema(
     bookingReference: {
     type: String,
     unique: true,
-    default: () => 'BK' + Math.floor(Math.random() * 1000000), // Example: BK123456
+    default: () => 'BK' + Math.floor(Math.random() * 1000000),
   },
     concertId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -28,28 +28,33 @@ const bookingSchema = new mongoose.Schema(
       required: true,
     },
     bookingStatus: {
-      type: String,
-      enum: ['confirmed', 'cancelled', 'pending'],
-      default: 'confirmed',
-    },
+    type: String,
+    enum: ['pending', 'confirmed', 'cancelled'],
+    default: 'pending'
+},
     bookingDate: {
       type: Date,
       default: Date.now,
     },
     paymentStatus: {
       type: String,
-      enum: ['paid', 'unpaid', 'refunded'],
-      default: 'paid',
+      enum: ['pending', 'paid', 'failed', 'refunded'],
+      default: 'pending',
     },
     cancellationReason: {
       type: String,
       trim: true,
     },
+    razorpayOrderId: {
+    type: String
+},
+
+razorpayPaymentId: {
+    type: String
+}
   },
   { timestamps: true }
 );
-
-// Compound index to ensure user can only book max 3 tickets per concert
 bookingSchema.index({ userId: 1, concertId: 1 });
 
 module.exports = mongoose.model('Booking', bookingSchema);
