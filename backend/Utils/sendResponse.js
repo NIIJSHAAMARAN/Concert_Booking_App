@@ -1,7 +1,7 @@
 const sendResponse = (res, status, message, data = null, pagination = null) => {
   const response = {
     success: status >= 200 && status < 300,
-    message,
+    message //message:message
   };
 
   if (data !== null) {

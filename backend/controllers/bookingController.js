@@ -4,9 +4,6 @@ const sendResponse = require('../Utils/sendResponse');
 const { getPagination, createPaginationObject } = require('../Utils/pagination');
 const mongoose = require('mongoose');
 
-// @route   POST /api/bookings
-// @desc    Create booking
-// @access  Private
 exports.bookTickets = async (req, res, next) => {
   try {
     const { concertId, ticketsBooked } = req.body;
@@ -75,9 +72,7 @@ exports.bookTickets = async (req, res, next) => {
   }
 };
 
-// @route   GET /api/bookings/my-bookings
-// @desc    Get user's bookings
-// @access  Private
+
 exports.getMyBookings = async (req, res, next) => {
   try {
     const { page = 1, limit = 9, status } = req.query;
@@ -112,9 +107,7 @@ exports.getMyBookings = async (req, res, next) => {
   }
 };
 
-// @route   GET /api/bookings
-// @desc    Get all bookings (Admin only)
-// @access  Private/Admin
+
 exports.getAllBookings = async (req, res, next) => {
   try {
     const { page = 1, limit = 12, status } = req.query;
@@ -139,9 +132,7 @@ exports.getAllBookings = async (req, res, next) => {
   }
 };
 
-// @route   GET /api/bookings/:id
-// @desc    Get single booking
-// @access  Private
+
 exports.getBooking = async (req, res, next) => {
   try {
     const { id } = req.params;

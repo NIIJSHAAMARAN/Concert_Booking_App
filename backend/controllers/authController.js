@@ -2,9 +2,6 @@ const User = require('../models/User');
 const sendResponse = require('../Utils/sendResponse');
 const { generateToken } = require('../Utils/tokenUtils');
 
-// @route   POST /api/auth/register
-// @desc    Register user
-// @access  Public
 exports.register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -44,9 +41,6 @@ exports.register = async (req, res, next) => {
   }
 };
 
-// @route   POST /api/auth/login
-// @desc    Login user
-// @access  Public
 exports.login = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -84,9 +78,7 @@ exports.login = async (req, res, next) => {
   }
 };
 
-// @route   GET /api/auth/me
-// @desc    Get current logged in user
-// @access  Private
+
 exports.getMe = async (req, res, next) => {
   try {
     const user = await User.findById(req.user._id);
@@ -96,9 +88,7 @@ exports.getMe = async (req, res, next) => {
   }
 };
 
-// @route   POST /api/auth/create-admin
-// @desc    Create admin user (for setup only)
-// @access  Public (should be protected in production)
+
 exports.createAdmin = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
@@ -120,8 +110,7 @@ exports.createAdmin = async (req, res, next) => {
     });
 
     const token = generateToken(user._id);
-
-    const userResponse = user.toObject();
+   const userResponse = user.toObject();
     delete userResponse.password;
 
     sendResponse(res, 201, 'Admin created successfully', {

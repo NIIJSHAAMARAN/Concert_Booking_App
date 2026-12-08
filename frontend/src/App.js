@@ -27,9 +27,9 @@ const App = () => (
           <Route path="/my-bookings"  element={
             <ProtectedRoute><MyBookings /></ProtectedRoute>
           } />
-          <Route path="/admin"        element={
+          {/* <Route path="/admin"        element={
             <AdminRoute><AdminDashboard /></AdminRoute>
-          } />
+          } /> */}
           <Route path="*"             element={<Navigate to="/" replace />} />
         </Routes>
       </main>
