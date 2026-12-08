@@ -30,6 +30,7 @@ const Navbar = () => {
         </Link>
 
         {/* Links */}
+        
         <div style={{ display:'flex', gap:'26px', alignItems:'center' }}>
           <NavLink to="/concerts">Concerts</NavLink>
           {isAuthenticated && <NavLink to="/my-bookings">My Bookings</NavLink>}

@@ -5,7 +5,6 @@ import { Btn, Badge, Modal, Spinner, StatCard, EmptyState, Alert } from '../comp
 import { fmtDate, fmtTime, fmtMoney, errMsg, GENRE_COLOR } from '../utils/helpers';
 import toast from 'react-hot-toast';
 
-/* ─── Tabs ─────────────────────────────────────────────────────────────── */
 const TABS = ['Concerts', 'Bookings'];
 
 const AdminDashboard = () => {
